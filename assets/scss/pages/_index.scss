@@ -1,0 +1,346 @@
+body {
+  font-family: "Noto Sans TC", sans-serif;
+}
+.index-title {
+  font-size: 100px;
+}
+
+.KVWRAP {
+  min-height: 480px;
+  background: url("../images/mb_topbanner.png");
+  background-size: cover;
+  background-position: center;
+  @media screen and (min-width: 768px) {
+    background: url("../images/topbanner.png");
+    height: 800px;
+    background-position: center 80%;
+  }
+  .bannertxt {
+    color: #fff;
+    font-family: "Noto Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    min-height: 480px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 15px;
+
+    h2 {
+      font-weight: 700;
+      font-size: 48px;
+      letter-spacing: 3px;
+      line-height: 1.8em;
+    }
+    p {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    @media screen and (min-width: 640px) {
+      margin-left: 10%;
+    }
+    @media screen and (min-width: 820px) {
+      margin-left: 3%;
+    }
+  }
+}
+
+.adwrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px;
+  @media screen and (min-width: 768px) {
+    padding: 0;
+  }
+}
+
+.card {
+  font-family: "Noto Sans", sans-serif;
+  .title {
+    font-weight: 700;
+    font-size: 18px;
+    padding: 10px 0 10px;
+  }
+  .price {
+    font-size: 16px;
+    line-height: 1.5em;
+  }
+}
+
+.goodswrap {
+  margin: $p60 0;
+  padding: 10px;
+  @media screen and (min-width: 768px) {
+    padding: 0;
+  }
+  .goodslist {
+    padding: $p30 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 15px;
+
+    // (手機版):單排橫向滑動
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    a {
+      display: flex;
+      flex: 0 0 auto;
+      width: 80%;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        display: block;
+      }
+    }
+
+    // 桌機版(往上疊加,覆蓋手機版樣式)
+    @media (min-width: 768px) {
+      overflow-x: visible;
+
+      a {
+        flex: initial; // 取消手機版的 flex: 0 0 auto
+        width: calc(50% - 7.5px);
+      }
+    }
+  }
+}
+
+// .sliderIMG {
+//   object-fit: cover;
+//   height: 280px;
+//   @media screen and (min-width: 640px) {
+//     width: 100%;
+//     height: auto;
+//   }
+// }
+
+.slider {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  .URBNSTEP {
+    position: absolute;
+    color: #fff;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Noto Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 2em;
+    text-align: center;
+    padding: 60px 0;
+    @media screen and (max-width: 768px) {
+      line-height: 1.6em;
+    }
+    .title {
+      font-size: 48px;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+    p {
+      width: 100%;
+    }
+    span {
+      padding: 1%;
+      color: #c0fa73;
+      @media screen and (max-width: 768px) {
+        display: block;
+        clear: both;
+      }
+    }
+    .small {
+      color: #adb5bd;
+      font-size: 18px;
+      font-weight: 300;
+    }
+    .btnmore {
+      padding: 0;
+    }
+  }
+  // picture {
+  //   position: absolute;
+  //   width: 100%;
+  // }
+}
+
+.shopwrap {
+  margin: 15px;
+  padding: $p60 0;
+  .secondTitle {
+    padding: 30px 0;
+  }
+  .chooselist {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    @media screen and (max-width: 768px) {
+      flex-wrap: wrap;
+      justify-content: space-evenly;
+      a {
+        display: flex;
+        flex-basis: 48%;
+      }
+    }
+  }
+}
+
+// 相本照片
+
+.photo-gallery {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+
+  grid-template-areas:
+    "a b c d e e"
+    "f f g h e e"
+    "f f i j k l";
+
+  aspect-ratio: 2 / 1;
+
+  gap: 8px;
+}
+
+/* ========================
+   Grid Position
+======================== */
+
+.photo-a {
+  grid-area: a;
+}
+.photo-b {
+  grid-area: b;
+}
+.photo-c {
+  grid-area: c;
+}
+.photo-d {
+  grid-area: d;
+}
+
+.photo-e {
+  grid-area: e;
+}
+
+.photo-f {
+  grid-area: f;
+}
+
+.photo-g {
+  grid-area: g;
+}
+.photo-h {
+  grid-area: h;
+}
+.photo-i {
+  grid-area: i;
+}
+.photo-j {
+  grid-area: j;
+}
+.photo-k {
+  grid-area: k;
+}
+.photo-l {
+  grid-area: l;
+}
+
+/* ========================
+   Image
+======================== */
+
+.photo {
+  overflow: hidden;
+}
+
+.photo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.4s ease;
+}
+
+/* Hover效果 */
+@media (hover: hover) {
+  .photo:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* ========================
+   MOBILE
+======================== */
+
+@media (max-width: 768px) {
+  .photo-gallery {
+    grid-template-areas: none;
+
+    grid-template-columns: none;
+    grid-template-rows: none;
+
+    grid-auto-flow: column;
+
+    /*
+        每張圖片約佔手機80%
+        */
+    grid-auto-columns: 80vw;
+
+    aspect-ratio: auto;
+
+    gap: 12px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 0 16px;
+
+    scroll-snap-type: x mandatory;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+  }
+
+  .photo-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .photo {
+    grid-area: auto !important;
+
+    aspect-ratio: 1 / 1;
+
+    scroll-snap-align: start;
+
+    flex-shrink: 0;
+  }
+}

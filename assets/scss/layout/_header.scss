@@ -1,0 +1,80 @@
+.header {
+  background: #69f0ae;
+  font-size: 64px;
+}
+.navbar {
+  background: #efefef;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  .nav-left {
+    order: 1;
+    white-space: nowrap;
+  }
+  .menu {
+    order: 3;
+    list-style: none;
+    display: flex;
+    width: 100%;
+    flex-basis: 100%; /* 強制獨佔一行 → 換行到第二列 */
+    margin: 14px 0 0;
+    padding: 0;
+    a:nth-child(1) {
+      background: #e8fec5;
+    }
+    a:nth-child(2) {
+      background: #f5fee7;
+    }
+    a {
+      text-decoration: none;
+      display: block;
+      width: 50%;
+      text-align: center;
+      padding: 15px;
+      color: #333;
+    }
+  }
+  .nav-right {
+    order: 2;
+    margin-left: auto; /* 手機版:把 icon 推到第一列最右邊 */
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    padding: 15px;
+  }
+}
+
+/* ============ 桌機斷點 ============ */
+
+@media screen and (min-width: 640px) {
+  .navbar {
+    flex-wrap: nowrap;
+
+    .menu {
+      order: 2;
+      width: auto;
+      flex-basis: auto;
+      margin: 0 0 0 32px;
+      margin-right: auto;
+      gap: 28px;
+      a:nth-child(1) {
+        background: transparent;
+      }
+      a:nth-child(2) {
+        background: transparent;
+      }
+      a {
+        padding: 0px;
+      }
+    }
+    .nav-right {
+      order: 3;
+      margin-left: 0;
+    }
+  }
+}

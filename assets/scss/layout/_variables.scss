@@ -1,0 +1,86 @@
+// @use "sass:color"; //頂部引入 color 模組
+
+$colorRed: #ff5151;
+$colorYellow: #ffdd38;
+$colorBlack: #2d2a2a;
+$colorGrey: #ddd;
+$colorBlue: #024496;
+$colorGreen: #c0fa73;
+
+$titleColor: #024496;
+
+$paddingLg: 30px 40px;
+$paddingMd: 20px 30px;
+$paddingSm: 10px 20px;
+$paddingXs: 10px 10px;
+
+$p60: 60px;
+$p30: 30px;
+%PT60 {
+  padding-top: $p60;
+}
+
+%title {
+  color: #005f94;
+  font-size: 34px;
+}
+
+%transition {
+  transition: all 0.6s ease;
+}
+
+@mixin mybutton($color: $colorGrey, $fontColor: #333) {
+  //裡面 $(值) 為預設的參數值
+  width: 120px;
+  display: inline-block;
+  margin: 15px 0;
+  font-size: 18px;
+  background: $color;
+  color: $fontColor;
+  transition: 0.5s;
+  &.lg {
+    padding: $paddingLg;
+  }
+  &.md {
+    padding: $paddingMd;
+  }
+  &.sm {
+    padding: $paddingSm;
+  }
+  &.xs {
+    padding: $paddingXs;
+  }
+  &:hover {
+    background: darken($color, 8); //舊的寫法
+    //background: color.adjust($color, $lightness: -20%);
+    color: $fontColor; //← 加這行，確保 hover 時文字顏色不變
+  }
+}
+
+.btnmore {
+  @include mybutton($colorGreen, #333);
+  padding: 15px;
+  text-align: center;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.sectionTitle {
+  text-align: center;
+  line-height: 2em;
+  margin: $p30 auto;
+  h3 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    font-family: "Noto Sans TC";
+    @media screen and (min-width: 640px) {
+      font-size: 48px;
+    }
+  }
+}
+.secondTitle {
+  font-size: 24px;
+  @media screen and (min-width: 640px) {
+    font-size: 32px;
+  }
+}
