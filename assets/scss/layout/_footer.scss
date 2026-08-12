@@ -1,0 +1,53 @@
+.footer {
+  font-size: 16px;
+  background: #f8f9fa;
+  min-height: 300px;
+
+  .register {
+    background: #e8fec5;
+    min-height: 96px;
+    text-align: center;
+    line-height: 40px;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 2px;
+    a.btn {
+      display: inline-block;
+      line-height: 40px;
+      text-decoration: none;
+      background: #222;
+      padding: 6px 12px;
+      color: #fff;
+      border-radius: 5px;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+  }
+  .container {
+    min-height: 120px;
+    .footerlink {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 60px;
+      border-bottom: 1px solid #ccc;
+    }
+    a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #333;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+    .copyright {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 150px;
+      text-align: center;
+      line-height: 1.6em;
+      font-size: 14px;
+      color: #555;
+    }
+  }
+}
